@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>면접 구술 트레이너 · 서연</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="면접 트레이너">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f5f0e3">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--paper:#f5f0e3;--card:#fff;--ink:#1c2333;--navy:#16243c;--sub:#5c6478;--red:#d8433c;--redbg:#fcecea;--green:#2e7d5b;--greenbg:#e8f3ed;--yellow:#f2c744;--yellowbg:#fcf3d7;--line:#e0d9c8;--tag:#edf0f7;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15.5px;line-height:1.6;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+.wrap{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom))}
+.hero{padding:14px 0 4px;position:relative}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--sub);margin-bottom:6px}
+h1{font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+h1 em{font-style:normal;box-shadow:inset 0 -11px 0 var(--yellow)}
+.dday{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.dday b{font-family:var(--mono);font-size:22px;color:var(--red)}
+.dday span{font-size:13px;color:var(--sub)}
+section.tab{display:none}
+section.tab.on{display:block}
+.sechead{display:flex;align-items:baseline;gap:8px;margin:22px 0 10px}
+.secno{font-family:var(--mono);font-size:11px;color:var(--sub);border:1px solid var(--line);background:var(--card);border-radius:4px;padding:2px 6px}
+h2{font-size:17px;font-weight:800}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer}
+.mode:active{transform:scale(.99)}
+.mode h3{font-size:15.5px;font-weight:800;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:10px;background:var(--tag);color:var(--navy);border:1px dashed #b9c2d8;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.mode p{font-size:12.5px;color:var(--sub);margin-top:3px}
+.session{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.qtext{font-size:15px;font-weight:700;line-height:1.6;margin:10px 0}
+.timer{font-family:var(--mono);font-size:38px;font-weight:700;text-align:center;padding:8px 0;border-radius:10px;background:var(--navy);color:#fff}
+.timer.warn{background:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.75}}
+.hint{font-size:12.5px;color:var(--sub);text-align:center;margin-top:4px}
+textarea{width:100%;min-height:140px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:16px;font-family:inherit;margin-top:10px;resize:vertical;background:#fffdf8;color:var(--ink);-webkit-appearance:none}
+.recog{font-size:12px;color:var(--green);margin-top:4px}
+.btnrow{display:flex;gap:8px;margin-top:12px}
+button{border:0;border-radius:10px;padding:12px;min-height:44px;touch-action:manipulation;color:var(--ink);font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;flex:1}
+.b-start{background:var(--navy);color:#fff}
+.b-stop{background:var(--yellow);color:#3a2e00}
+.b-sub{background:var(--green);color:#fff}
+.b-ghost{background:var(--tag);color:var(--navy)}
+button:disabled{opacity:.45}
+.used{font-size:13px;background:var(--yellowbg);border-radius:8px;padding:8px 10px;margin:8px 0 4px}
+.mode{-webkit-user-select:none;user-select:none}
+.rubric label{display:flex;gap:9px;align-items:flex-start;padding:8px 0;font-size:13.5px;border-bottom:1px solid var(--line)}
+.rubric label:last-child{border:0}
+.rubric input{width:17px;height:17px;margin-top:2px;accent-color:var(--green)}
+.summary .bar{height:8px;background:var(--tag);border-radius:99px;margin:4px 0 10px;overflow:hidden}
+.summary .bar i{display:block;height:100%;background:var(--navy)}
+.res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.res h3{font-size:15px;font-weight:800;margin-bottom:4px}
+.item{padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.item:first-of-type{border-top:0}
+.item .t{font-weight:700;font-size:13.5px}
+.item .d{color:var(--sub);margin-top:2px}
+.item a{color:var(--navy);word-break:break-all}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.gcard h3{font-size:15px;font-weight:800;margin-bottom:4px}
+.gcard p,.gcard li{font-size:13px}
+.gcard ul{padding-left:17px;margin-top:4px}
+.gcard li{margin-bottom:4px}
+.checklist label{display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:13px;border-bottom:1px solid var(--line)}
+.checklist label:last-child{border:0}
+.checklist input{width:17px;height:17px;margin-top:2px;accent-color:var(--green)}
+input[type=date],select{border:1.5px solid var(--line);border-radius:8px;padding:9px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);min-height:44px;min-width:180px}
+.field{margin:12px 0}
+.field label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;color:var(--sub);font-size:12px;font-weight:700;padding:10px 0;border-radius:0}
+nav button.on{color:var(--navy);background:var(--tag)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.on{opacity:1}
+.note{font-size:12px;color:var(--sub);margin-top:8px}
+.alert{background:var(--redbg);border:1.5px solid var(--red);border-radius:12px;padding:12px;font-size:13px;margin-bottom:12px}
+.alert b{color:var(--red)}
+.kpi .bar{height:8px;background:var(--tag);border-radius:99px;margin-top:4px;overflow:hidden}
+.kpi .bar i{display:block;height:100%;background:var(--green)}
+.stat{display:inline-block;background:var(--tag);border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:700;color:var(--navy);margin:2px 4px 2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">HAFS INTERVIEW TRAINER · 서연</div>
+  <h1>면접 <em>구술 트레이너</em></h1>
+  <div class="dday"><div><span>면접까지</span><br><b id="dday">—</b></div><div style="text-align:right"><button class="b-ghost" style="flex:none;padding:8px 12px;font-size:12px" onclick="navGo('settings')">날짜 설정</button></div></div>
+</header>
+
+<section class="tab on" id="tab-home">
+  <noscript><div class="alert">⚠️ <b>이 화면에서는 앱이 동작하지 않습니다.</b> 아이폰 「파일」 앱·카톡 미리보기는 앱 기능(자바스크립트)을 막습니다. <b>Safari에서 웹 주소로</b> 열어 주세요.</div></noscript>
+  <div class="alert" id="install-tip" style="display:none">📲 <b>홈 화면에 설치</b> — Safari 아래 <b>공유 버튼(□↑)</b> → <b>「홈 화면에 추가」</b>. 그 뒤로는 앱 아이콘으로 여세요(기록도 그 앱에 저장).</div>
+  <div class="alert" id="store-warn" style="display:none">⚠️ <b>기록 저장이 막혀 있습니다</b> — 개인정보 보호 브라우징을 끄고 다시 열어 주세요. 연습 자체는 가능합니다.</div>
+  <div class="alert">💡 <b>연습 3원칙</b> — ①첫 문장에 결론 ②근거·수치 2개 ③모르면 "제 추론으로는~". 화면을 읽는 연습은 금지! <b>고개 들고 소리 내어</b> 말해야 실력이 됩니다.</div>
+  <div class="sechead"><span class="secno">MODE</span><h2>연습 모드 고르기</h2></div>
+  <div id="modes"></div>
+</section>
+
+<section class="tab" id="tab-session">
+  <div class="session" id="s-main">
+    <div><span class="chip" id="s-cat">MODE</span></div>
+    <div class="qtext" id="s-q"></div>
+    <div class="timer" id="s-timer">05:00</div>
+    <div class="hint" id="s-hint"></div>
+    <textarea id="s-answer" placeholder="여기에 답변이 받아 적히거나, 말한 뒤 직접 타이핑하세요…"></textarea>
+    <div class="recog" id="s-recog"></div>
+    <div class="btnrow">
+      <button class="b-start" id="b-mic">답변 시작</button>
+      <button class="b-stop" id="b-stop" disabled>일시정지</button>
+    </div>
+    <div class="btnrow"><button class="b-sub" id="b-submit">답변 제출하고 채점</button></div>
+    <div class="btnrow"><button class="b-ghost" id="b-replay">🔊 질문 다시 듣기</button><button class="b-ghost" id="b-exit">연습 나가기</button></div>
+  </div>
+  <div class="session" id="s-rubric" style="display:none;margin-top:12px">
+    <h3 style="font-size:15px;font-weight:800">🧐 자가 채점 — 한 것만 솔직하게!</h3>
+    <div class="used" id="s-used"></div>
+    <div class="rubric" id="rubric-list"></div>
+    <div class="btnrow"><button class="b-sub" id="b-save">채점 저장</button></div>
+  </div>
+  <div class="session summary" id="s-summary" style="display:none;margin-top:12px"></div>
+</section>
+
+<section class="tab" id="tab-guide">
+  <div class="sechead"><span class="secno">GUIDE</span><h2>면접 대비 가이드 v2</h2></div>
+  <div class="gcard">
+    <h3>📍 오늘의 상태 (2026.12.1 기준)</h3>
+    <p>자소서 수정본 v3 확정 — <b>총 1,491자 / 1,500자 이내 통과</b> ✅</p>
+    <ul>
+      <li>해결 완료 4건: ③그래프 사실 오류 해결(“그래프는 사범 수 변화를 보여 줄 뿐, 이유를 설명하지는 못한다” 관점 전환) · ⑤바이올린 E선 일화 신설 · ②(a,b)→(−b,a) 회전·오목판 실수부/허수부 보강 · ④유리프 주제 구체화(검출 약물이 사망 원인과 관련 있는지 판단하는 근거)</li>
+      <li><b>남은 과제 2건</b>: ① Q16(법의학과 정의·인권) 답변 작성 ② 면접용 그래프 출처·수치 답변 준비 — 대검찰청 마약류 범죄백서 기반, <b>2011년 41명 → 2023년 1,477명 → 2024년 649명 → 2025년 674명</b> 암기</li>
+    </ul>
+  </div>
+  <div class="gcard">
+    <h3>✅ 준비 현황 — 무장 완료, 이제 말하기!</h3>
+    <div><span class="stat">사고력 30문제 ✓</span><span class="stat">예상질문 118개 ✓</span><span class="stat">면접 Q&amp;A 20세트 ✓</span><span class="stat">기본질문 10세트 ✓</span></div>
+    <p style="margin-top:6px">빈 답변은 Q16 한 곳뿐. 남은 일은 <b>작성 답변을 소리 내어 말하기로 전환</b>하는 것뿐입니다.</p>
+  </div>
+  <div class="gcard">
+    <h3>🎯 5대 면접 스킬</h3>
+    <ul>
+      <li><b>5분 스피치 설계</b> — 결론 30초 → 근거·경험 3분 → 깨달음·계획 1분 → 마무리 30초. 지식(줄기세포·사원수 등)은 각 1문장만 꺼내기, 디테일은 꼬리질문 탄약</li>
+      <li><b>꼬리질문 3단 방어</b> — 결론 먼저 → 근거 2개 → 단호한 마무리. 모르면 “정확히 알지 못하지만, 제 추론으로는~”</li>
+      <li><b>비언어</b> — 첫 3초 인사·미소, 시선 3명 분배(가운데 위주), 분당 300자로 느리게</li>
+      <li><b>영어 즉답</b> — 1분 자기소개 암기, 못 들었으면 “Could you say that one more time?”</li>
+      <li><b>압박 질문</b> — 반론에 감사 → 재정리 → 재주장. 목소리가 커지지 않게!</li>
+    </ul>
+  </div>
+  <div class="gcard">
+    <h3>🗓️ 남은 기간 일별 플랜</h3>
+    <ul>
+      <li><b>D-5</b>: Q16 답변 작성 + Q&A 20개를 1분 말하기 버전으로 압축 + 스피치 1차 녹음</li>
+      <li><b>D-4</b>: 녹음 재생·군더더기 제거·시간 ±30초 + 수치·출처 답변 훈련 + 감점 점검</li>
+      <li><b>D-3</b>: 부모 모의면접 1회(노크→인사→답변→퇴장) + 영어 자기소개 암기 + 복장</li>
+      <li><b>D-2</b>: 모의면접 2회차(압박 5문항) + 키워드 카드 압축 + 준비물</li>
+      <li><b>D-1</b>: 새 지식 금지 — 키워드 카드만, 수치 복기, 이른 취침</li>
+      <li><b>D-Day</b>: 아침 영어 스피치 1회 + 3원칙 복기</li>
+    </ul>
+  </div>
+  <div class="gcard">
+    <h3>📈 성과 지표 (이 5개가 찍히면 준비 완료)</h3>
+    <div class="checklist" id="kpi">
+      <label><input type="checkbox"><span>5분 스피치 2문항 각 ±30초 이내 (3일 연속)</span></label>
+      <label><input type="checkbox"><span>꼬리질문 3연속 논리 유지</span></label>
+      <label><input type="checkbox"><span>영어 1분 자기소개 오류 없이 완주</span></label>
+      <label><input type="checkbox"><span>모르는 질문을 추론 포맷으로 정직하게 처리</span></label>
+      <label><input type="checkbox"><span>감점 0회 + 자소서 수치·일화와 100% 일치</span></label>
+    </div>
+    <p class="note" id="kpi-cnt">0 / 5</p>
+  </div>
+  <div class="gcard">
+    <h3>📚 자료실 — 책 (7)</h3>
+    <div class="item"><div class="t">B-01 나는 매주 시체를 보러 간다 — 유성호</div><div class="d">기억에 남는 사건 3개 → “왜 법의학자인가” 연결 답변</div></div>
+    <div class="item"><div class="t">B-02 법의관 — 유성호</div><div class="d">국과수 감정 사례로 면접 일화 확충</div></div>
+    <div class="item"><div class="t">B-03 시체를 말한다 — 비토리오 테데스코</div><div class="d">“법의학은 국제 언어” 지원동기 근거</div></div>
+    <div class="item"><div class="t">B-04 인류를 구한 12가지 약 이야기</div><div class="d">자소서 ③ 원본 — 마약 단원 재독</div></div>
+    <div class="item"><div class="t">B-05 허수 이야기 — 폴 J. 나힌</div><div class="d">가우스·복소평면 답변 심화</div></div>
+    <div class="item"><div class="t">B-06 페르마의 마지막 정리 — 사이먼 싱</div><div class="d">증명 스토리텔링 훈련</div></div>
+    <div class="item"><div class="t">B-07 카피킬러 — 캐서린 포랜드 (심화)</div><div class="d">“마약은 국경을 넘는다” 근거</div></div>
+  </div>
+  <div class="gcard">
+    <h3>🎬 자료실 — 영상 (11)</h3>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=ZkpEOw7exmg" target="_blank" rel="noopener">유성호 세바시 — 나는 매주 시체를 보러 간다</a></div><div class="d">V-01 진로 답변 기본기</div></div>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=KLRwbsH4JJ4" target="_blank" rel="noopener">유성호 ‘죽음에 대하여’ 특강</a></div><div class="d">V-02 증거와 태도</div></div>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=V0CdS128-q4" target="_blank" rel="noopener">TED-Ed — What causes opioid addiction?</a></div><div class="d">V-03 ③ 지식 근거</div></div>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=hBC7i-vHWsU" target="_blank" rel="noopener">TED-Ed — 중독은 왜 치료가 어려운가</a></div><div class="d">V-04 규제 논의 토대</div></div>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=NDVV_M__CSI" target="_blank" rel="noopener">National Geographic — Your Brain on Opioids</a></div><div class="d">V-05 시각적 이해</div></div>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=7jF6S6YNC3U" target="_blank" rel="noopener">What are NPS?</a></div><div class="d">V-06 규제 사각지대</div></div>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=T647CGsuOVU" target="_blank" rel="noopener">Welch Labs — Imaginary Numbers Are Real</a></div><div class="d">V-07 허수 역사</div></div>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=HozImwsr2ho" target="_blank" rel="noopener">Why Complex Multiplication Produces Rotation</a></div><div class="d">V-08 90도 회전 증명</div></div>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=a3NBEO8xhYU" target="_blank" rel="noopener">Tyson × 3Blue1Brown — Imaginary Numbers</a></div><div class="d">V-09 영어 청취 겸학</div></div>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=2q8gNCTJHcQ" target="_blank" rel="noopener">YTN — 탄소나노튜브 스포츠 장비</a></div><div class="d">V-10 CNT 기초</div></div>
+    <div class="item"><div class="t"><a href="https://www.youtube.com/watch?v=RAf4VhMHt8s" target="_blank" rel="noopener">Why Didn't CNTs Change the World?</a></div><div class="d">V-11 비판적 시각</div></div>
+  </div>
+  <div class="gcard">
+    <h3>📰 자료실 — 영문기사 (6) · 하루 1개, 핵심 문장 1개 번역</h3>
+    <div class="item"><div class="t"><a href="https://en.wikipedia.org/wiki/Jack_Andraka" target="_blank" rel="noopener">Jack Andraka — Wikipedia</a></div><div class="d">자소서 강연 주인공 — 사실 확인 1순위</div></div>
+    <div class="item"><div class="t"><a href="https://news2.rice.edu/2014/06/05/short-nanotubes-target-pancreatic-cancer-2/" target="_blank" rel="noopener">Short nanotubes target pancreatic cancer — Rice</a></div><div class="d">첫 영문기사로 적합</div></div>
+    <div class="item"><div class="t"><a href="https://www.sciencenews.org/article/new-test-may-improve-pancreatic-cancer-diagnoses" target="_blank" rel="noopener">New test may improve pancreatic cancer diagnoses</a></div><div class="d">숫자 인용 연습</div></div>
+    <div class="item"><div class="t"><a href="https://www.unodc.org/lss/page/nps" target="_blank" rel="noopener">What are NPS? — UNODC</a></div><div class="d">국제공조 답변 공식 출처</div></div>
+    <div class="item"><div class="t"><a href="https://www.euda.europa.eu/publications/drug-profiles/synthetic-cannabinoids_en" target="_blank" rel="noopener">Synthetic cannabinoids — EUDA</a></div><div class="d">합성 칸나비노이드 영어로</div></div>
+    <div class="item"><div class="t"><a href="https://www.deadiversion.usdoj.gov/synthetic_drugs/about-sd.html" target="_blank" rel="noopener">About Synthetic Drugs — DEA</a></div><div class="d">규제 제도 비교</div></div>
+  </div>
+  <div class="gcard">
+    <h3>📄 자료실 — 논문 (6) · 초록만 읽고 한 줄 번역</h3>
+    <div class="item"><div class="t"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6044935/" target="_blank" rel="noopener">Immunosensor for pancreatic cancer (CNT) — 2017</a></div><div class="d">자소서 ①강연의 원전 논문</div></div>
+    <div class="item"><div class="t"><a href="https://aacrjournals.org/cancerres/article-abstract/79/17/4515/638365" target="_blank" rel="noopener">DNA–SWCNT biosensors in pancreatic cancer — 2019</a></div><div class="d">초록 읽기 2순위</div></div>
+    <div class="item"><div class="t"><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/smsc.202300221" target="_blank" rel="noopener">Carbon-nanomaterial biosensors review — 2024</a></div><div class="d">그림으로 개요 잡기</div></div>
+    <div class="item"><div class="t"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5537029/" target="_blank" rel="noopener">Misuse of novel synthetic opioids — 2017</a></div><div class="d">③ 핵심 지식 출처</div></div>
+    <div class="item"><div class="t"><a href="https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2018.01210/full" target="_blank" rel="noopener">Postmortem toxicology of new synthetic opioids — 2018</a></div><div class="d">법의학자 실제 업무</div></div>
+    <div class="item"><div class="t"><a href="https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2025.1723733/full" target="_blank" rel="noopener">More potent fentanyl analogs — 2025</a></div><div class="d">규제 사각지대 논리의 근거</div></div>
+  </div>
+  <div class="gcard">
+    <h3>🧭 운영 조합 + 감점 체크리스트</h3>
+    <p>혼자 반복 훈련·시간 관리·기록 = <b>이 앱</b> / 논리·내용 첨삭·압박 대응 = <b>채팅 모의면접(AI)</b> / 실제 얼굴 보고 답하기 = <b>부모 모의면접 녹화</b></p>
+    <div class="checklist" id="penalty">
+      <label><input type="checkbox"><span>능력시험 점수·등급·순위 절대 언급 금지 (전체 0점)</span></label>
+      <label><input type="checkbox"><span>공인어학시험·교외대회·논문·출간·특허·장학금·기관명 금지 (항목 0점)</span></label>
+      <label><input type="checkbox"><span>부모 지위·인적사항 암시 금지 (10% 감점)</span></label>
+      <label><input type="checkbox"><span>프로그램명만 나열 금지 — “무엇을 할지”까지</span></label>
+      <label><input type="checkbox"><span>갈등·어려움은 “과정”까지 말하기</span></label>
+      <label><input type="checkbox"><span>자소서와 다른 수치·일화 진술 금지 (자체 점검 항목)</span></label>
+    </div>
+    <p class="note" id="pen-cnt">0 / 6</p>
+  </div>
+  <div class="gcard">
+    <h3>📱 아이폰 사용법 + 문제 해결</h3>
+    <ul>
+      <li><b>설치</b>: Safari에서 이 주소 열기 → 아래 <b>공유(□↑)</b> → <b>「홈 화면에 추가」</b>. 한 번 열어 두면 인터넷 없이도 켜집니다. (「파일」 앱·카톡 미리보기로 열면 동작하지 않아요)</li>
+      <li><b>연습 순서</b>: 모드 선택 → 질문 듣기 → <b>「답변 시작」</b>(타이머 시작) → 소리 내어 답변 → 「답변 제출하고 채점」</li>
+      <li><b>내 말을 글로 남기려면</b>: 답변 입력창 탭 → 키보드의 <b>🎤</b> 탭 → 말하기. 타이머는 받아쓰기와 상관없이 흐릅니다</li>
+      <li><b>질문 소리가 안 나면</b>: 옆면 무음 스위치·볼륨 확인 → 「🔊 질문 다시 듣기」</li>
+      <li><b>30초 경고음</b>: 30초 남으면 삑 1번, 종료 시 삑삑 2번</li>
+      <li><b>기록은 이 기기의 이 앱에만 저장</b>됩니다. 「기록 내보내기」로 카톡·메모에 백업하세요. Safari에서 쓰던 기록은 홈 화면 앱으로 옮겨지지 않습니다</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab" id="tab-records">
+  <div class="sechead"><span class="secno">RECORDS</span><h2>연습 기록</h2></div>
+  <div class="gcard">
+    <div><span class="stat" id="r-count">총 0회</span><span class="stat" id="r-avg">루브릭 평균 —</span></div>
+    <div class="kpi" style="margin-top:8px"><div class="bar"><i id="r-bar" style="width:0%"></i></div></div>
+  </div>
+  <div id="r-list"></div>
+  <div class="btnrow"><button class="b-ghost" onclick="exportRecords()">기록 내보내기 (복사)</button><button class="b-ghost" onclick="clearRecords()">기록 초기화</button></div>
+</section>
+
+<section class="tab" id="tab-settings">
+  <div class="sechead"><span class="secno">SETTINGS</span><h2>설정</h2></div>
+  <div class="gcard">
+    <div class="field"><label>면접 날짜 (D-Day)</label><input type="date" id="in-date" onchange="saveDate()"></div>
+    <div class="field"><label>질문 낭독 (음성)</label>
+      <select id="in-tts" onchange="saveTts()"><option value="1">켜기 (추천)</option><option value="0">끄기</option></select>
+    </div>
+    <div class="field"><label>자동 받아쓰기 (음성인식)</label>
+      <select id="in-dict" onchange="saveDict()"><option value="auto">자동 (아이폰은 끔 · 추천)</option><option value="1">항상 켜기</option><option value="0">끄기</option></select>
+    </div>
+    <p class="note">아이폰은 자동 받아쓰기보다 <b>키보드 🎤</b>가 정확합니다. 「항상 켜기」는 Safari에서 마이크 허용이 필요하고, 홈 화면 앱에서는 기기에 따라 동작하지 않을 수 있습니다. 질문 낭독은 기기의 한국어 음성을 사용합니다.</p>
+  </div>
+  <div class="gcard"><h3>앱 정보</h3><p class="note">면접 구술 트레이너 · 아이폰판 v2 — 서연 전용 (자소서 v3 기반 29문항 + 실전 16분 모의면접 · 가이드 v2 · 감점 체크 · 연습 기록).</p></div>
+</section>
+
+</div>
+
+<nav>
+  <button class="on" data-t="home" onclick="navGo('home')">🏠 홈</button>
+  <button data-t="guide" onclick="navGo('guide')">📖 가이드</button>
+  <button data-t="records" onclick="navGo('records')">📊 기록</button>
+  <button data-t="settings" onclick="navGo('settings')">⚙️ 설정</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+var RUBRIC=["시간 준수","결론 먼저","근거·증거 2개 이상","정직성(모르면 추론)","비언어(시선·속도)","감점 회피"];
+var SP=[
+ {id:"S1",sec:300,speech:true,lang:"ko",t:"본인이 스스로 학습계획을 세우고 학습해 온 과정과 그 과정에서 느꼈던 점, 건학이념과 연계해 용인한국외국어대학교부설고등학교에 지원하게 된 동기, 입학 후 자기주도적으로 본인의 꿈과 끼를 살리기 위한 활동계획, 그리고 졸업 후 진로계획을 구체적으로 말해 보세요."},
+ {id:"S2",sec:300,speech:true,lang:"ko",t:"본인의 인성(배려, 나눔, 협력, 타인 존중, 규칙준수 등)을 나타낼 수 있는 개인적 경험과 이를 통해 배우고 느낀 점을 구체적으로 말해 보세요."}
+];
+var CH={
+ "영어":[
+  {id:"B1-1",t:"탄소나노튜브 센서가 췌장암을 어떻게 찾아내는지 설명해 보세요."},
+  {id:"B1-2",t:"그 강연의 학생은 200개 대학에 이메일을 보내 한 곳의 수락을 받았다고 합니다. 여러분이면 몇 번째 거절에서 포기했을 것 같나요? 이유는?"},
+  {id:"B1-3",t:"영어 토론에서 찬성 입장이라면 어떻게 반박하고, 그 반박에 다시 어떻게 대응하겠습니까?"}],
+ "수학":[
+  {id:"B2-1",t:"복소수 a+bi에 i를 곱하면 왜 90도 회전인지, 종이에 그리듯 말로 설명해 보세요."},
+  {id:"B2-2",t:"좌표 오목의 규칙과 회전 규칙을 구체적으로 설명해 보세요. 친구들이 처음에 어떻게 반응했나요?"},
+  {id:"B2-3",t:"허수는 실생활 어디에 쓰일까요? 그리고 각의 삼등분이 왜 불가능한가요?"}],
+ "과학":[
+  {id:"B3-1",t:"그래프의 출처와 대표적인 수치를 말해 보세요."},
+  {id:"B3-2",t:"증가한 시기와 감소한 시기를 어떻게 해석했나요? 처벌 강화 효과만으로 볼 수 없는 이유는?"},
+  {id:"B3-3",t:"신종 물질에 대응하는 과학적 기준을 구체적으로 어떻게 만들 수 있을까요? 메틸페니데이트가 왜 향정신성의약품으로 관리되나요?"}],
+ "진로":[
+  {id:"B4-1",t:"왜 꼭 외대부고인가요? 다른 특성화고·외고와 무엇이 다릅니까?"},
+  {id:"B4-2",t:"유리프에서 검출된 약물이 사망 원인과 관련 있는지 판단하는 근거를 탐구한다고 했는데, 구체적으로 어떻게 접근할 건가요?"},
+  {id:"B4-3",t:"의학은 어디서 어떻게 공부할 건가요? 만약 법의학자가 되지 못한다면 어떤 분야로 갈 건가요?"},
+  {id:"B4-4",t:"법의학은 단순한 사망 원인 규명을 넘어, 현대사회의 정의와 인권 보장에 어떻게 기여한다고 생각하나요?"}],
+ "인성":[
+  {id:"B5-1",t:"바이올린 E선이 끊어진 후배에게 자기 악기를 빌려준 이야기 — 당시 마음과, 왜 그렇게 결정했는지 말해 보세요."},
+  {id:"B5-2",t:"후배의 악기로 세 줄만 연주한 것, 실제로 얼마나 어려웠나요? 음악적으로 어떤 문제가 있었나요?"},
+  {id:"B5-3",t:"깍두기가 오히려 소극적 태도 아니냐는 지적이 있으면 어떻게 대응하겠습니까? 리더십이 필요한 순간에는?"}]
+};
+var PRESS=[
+ {id:"C1",t:"외대부고가 아니어도 다른 학교에서도 법의학자를 향해 갈 수 있지 않나요?"},
+ {id:"C2",t:"외대부고의 학업량은 매우 많습니다. 유리프·오케스트라·FESTIVAL을 전부 소화할 수 있나요?"},
+ {id:"C3",t:"자소서에 쓴 경험 중 하나를 다시 할 수 있다면 무엇을 바꾸고 싶나요?"},
+ {id:"C4",t:"과학적 증거가 항상 진실을 보여 준다고 생각하나요?"},
+ {id:"C5",t:"후배에게 악기를 빌려준 것이 오히려 후배에게 부담을 준 것 아닌가요?"}];
+var ENG=[
+ {id:"D1",sec:60,t:"Please introduce yourself in one minute.",lang:"en"},
+ {id:"D2",sec:120,t:"Tell us about one activity you wrote in your personal statement, in English.",lang:"en"},
+ {id:"D3",sec:120,t:"Why do you want to study at our school?",lang:"en"}];
+var THINK=[
+ {id:"E1",sec:60,t:"수학은 시와 같다는 비유를 어떻게 설명하겠습니까?"},
+ {id:"E2",sec:60,t:"새 10만원권 지폐에 넣고 싶은 인물과 이유는?"},
+ {id:"E3",sec:60,t:"국제사회를 한 가지 비유로 표현한다면?"}];
+
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastT=null;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2400)}
+function go(name){
+ var secs=document.querySelectorAll("section.tab"),i;
+ for(i=0;i<secs.length;i++)secs[i].classList.remove("on");
+ $("tab-"+name).classList.add("on");
+ var nb=document.querySelectorAll("nav button");
+ for(i=0;i<nb.length;i++)nb[i].classList.toggle("on",nb[i].getAttribute("data-t")===name);
+ window.scrollTo(0,0);
+}
+function navGo(name){
+ if(sess&&tick&&!confirm("연습 중입니다. 나갈까요? (지금 답변은 저장되지 않아요)"))return;
+ if(sess)endSession(true);
+ if(name==="records")drawRecords();
+ go(name);
+}
+function ls(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function today(){var n=new Date();function p(x){return(x<10?"0":"")+x}return n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate())}
+var IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var STANDALONE=(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);
+
+/* ---------- D-Day / 설정 ---------- */
+var dday=ls("hafs-dday","");
+function drawDday(){
+ if(!dday){$("dday").textContent="날짜 미설정";return}
+ var p=dday.split("-"),t=new Date(+p[0],+p[1]-1,+p[2]),n=new Date();n.setHours(0,0,0,0);
+ var d=Math.round((t-n)/864e5);
+ $("dday").textContent=d>0?"D-"+d:(d===0?"D-DAY":"D+"+(-d));
+}
+function saveDate(){dday=$("in-date").value;sv("hafs-dday",dday);drawDday();toast("면접 날짜 저장")}
+function saveTts(){sv("hafs-tts",$("in-tts").value)}
+function saveDict(){sv("hafs-dict",$("in-dict").value)}
+function drawSettings(){$("in-date").value=dday||"";$("in-tts").value=ls("hafs-tts","1");$("in-dict").value=ls("hafs-dict","auto")}
+function dictOn(){
+ var v=ls("hafs-dict","auto");
+ if(v==="1")return true;if(v==="0")return false;
+ return !IS_IOS; /* 아이폰은 키보드 🎤가 더 정확하고 안정적 */
+}
+
+/* ---------- 모드 ---------- */
+var MODES=[
+ {k:"mock",name:"실전 모의면접 · 16분",desc:"실제 순서 그대로 — 문항1(5분)→꼬리(3분)→문항2(5분)→꼬리(3분). 꼬리질문은 매번 무작위",chip:"16분"},
+ {k:"speech1",name:"스피치 · 문항1",desc:"5분 구술 — 학습과정·지원동기·활동계획·진로계획",chip:"5분"},
+ {k:"speech2",name:"스피치 · 문항2",desc:"5분 구술 — 인성 경험(깍두기·E선·멘토)",chip:"5분"},
+ {k:"chain-영어",name:"꼬리질문 체인 · 영어",desc:"자소서 ① — 탄소나노튜브·복제 토론·어근 노트",chip:"3분×3"},
+ {k:"chain-수학",name:"꼬리질문 체인 · 수학",desc:"자소서 ② — 90도 회전·좌표 오목·삼등분",chip:"3분×3"},
+ {k:"chain-과학",name:"꼬리질문 체인 · 과학",desc:"자소서 ③ — 그래프 수치·반등 해석·규제 기준",chip:"3분×3"},
+ {k:"chain-진로",name:"꼬리질문 체인 · 진로",desc:"자소서 ④ — 외대부고·유리프·의대 로드맵·정의와 인권(Q16)",chip:"3분×4"},
+ {k:"chain-인성",name:"꼬리질문 체인 · 인성",desc:"자소서 ⑤ — E선 일화·깍두기 반박",chip:"3분×3"},
+ {k:"pressure",name:"압박 모드 · 면접관 B",desc:"부정·압박 질문 5개 — 침착함 훈련",chip:"3분×5"},
+ {k:"english",name:"영어 모드 · 면접관 C",desc:"영어 질문 3개 — 자기소개(1분)·활동·지원동기(각 2분)",chip:"EN"},
+ {k:"thinking",name:"사고력 스포",desc:"논술형 질문 3개 — 1분 논리 구술",chip:"1분×3"}];
+function drawModes(){
+ var h="";
+ MODES.forEach(function(m){h+='<div class="mode" role="button" tabindex="0" data-k="'+m.k+'"><h3><span class="chip">'+m.chip+"</span>"+m.name+"</h3><p>"+m.desc+"</p></div>"});
+ $("modes").innerHTML=h;
+ var els=document.querySelectorAll("#modes .mode");
+ for(var i=0;i<els.length;i++)els[i].onclick=function(){startMode(this.getAttribute("data-k"))};
+}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+/* ---------- 세션 ---------- */
+var sess=null,tick=null,recog=null,recogWant=false,wake=null,actx=null;
+function startMode(k){
+ var list,cat;
+ if(k==="mock"){
+  var pool=CH["영어"].concat(CH["수학"],CH["과학"],CH["진로"]);
+  list=[SP[0],pick(pool),SP[1],pick(CH["인성"])];cat="실전 모의면접";
+ }
+ else if(k==="speech1"){list=[SP[0]];cat="스피치 ①"}
+ else if(k==="speech2"){list=[SP[1]];cat="스피치 ②"}
+ else if(k.indexOf("chain-")===0){var c=k.slice(6);list=CH[c];cat="꼬리 체인 · "+c}
+ else if(k==="pressure"){list=PRESS;cat="압박 모드"}
+ else if(k==="english"){list=ENG;cat="영어 모드"}
+ else{list=THINK;cat="사고력 스포"}
+ sess={list:list,cat:cat,idx:0,answers:[],chain:list.length>1};
+ unlockAudio();
+ go("session");showQ();
+}
+function showQ(){
+ var q=sess.list[sess.idx];sess.cur=q;
+ sess.total=q.sec||180;sess.remain=sess.total;sess.warned=false;sess.timeout=false;sess.started=false;
+ $("s-main").style.display="";
+ $("s-cat").textContent=sess.cat+" · "+(sess.idx+1)+" / "+sess.list.length;
+ $("s-q").textContent=q.t;
+ $("s-hint").textContent="질문을 듣고 「답변 시작」을 누르면 타이머가 시작됩니다";
+ $("s-timer").className="timer";$("s-timer").textContent=fmt(sess.total);
+ $("s-answer").value="";$("s-recog").textContent="";
+ $("s-rubric").style.display="none";$("s-summary").style.display="none";
+ $("b-mic").disabled=false;$("b-mic").textContent="답변 시작";$("b-stop").disabled=true;
+ window.scrollTo(0,0);
+ speak(q);
+}
+function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),ss=s%60;return (m<10?"0":"")+m+":"+(ss<10?"0":"")+ss}
+
+/* 타이머 — 실제 시계 기준(화면이 잠겼다 돌아와도 정확) */
+function startTimer(){
+ if(tick||!sess)return;
+ sess.endAt=Date.now()+sess.remain*1000;
+ tick=setInterval(onTick,250);
+}
+function pauseTimer(){if(tick){clearInterval(tick);tick=null}}
+function onTick(){
+ if(!sess||!tick)return;
+ var r=Math.ceil((sess.endAt-Date.now())/1000);
+ sess.remain=Math.max(r,0);
+ $("s-timer").textContent=fmt(sess.remain);
+ if(sess.remain<=30&&!sess.warned&&sess.total>30){sess.warned=true;$("s-timer").className="timer warn";beep(1);toast("⏰ 30초 남았습니다 — 마무리!")}
+ if(sess.remain<=0){
+  sess.timeout=true;pauseTimer();stopRecog();wakeOff();beep(2);
+  $("s-timer").className="timer warn";
+  $("b-mic").disabled=true;$("b-stop").disabled=true;
+  $("s-hint").textContent="시간 종료 — 「답변 제출하고 채점」을 누르세요";
+  toast("시간 종료 — 답변을 제출하세요");
+ }
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&tick){onTick();wakeOn()}});
+
+/* 소리 — 아이폰은 버튼을 누른 순간에 오디오를 열어 둬야 경고음이 납니다 */
+function unlockAudio(){
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!actx)actx=new AC();
+  if(actx.state==="suspended")actx.resume();
+ }catch(e){}
+}
+function beep(n){
+ try{
+  if(!actx)return;
+  for(var i=0;i<n;i++){
+   var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.45;
+   o.connect(g);g.connect(actx.destination);o.frequency.value=880;g.gain.value=.25;o.start(t);o.stop(t+.3);
+  }
+ }catch(e){}
+}
+function wakeOn(){try{if(navigator.wakeLock&&!wake)navigator.wakeLock.request("screen").then(function(w){wake=w;w.addEventListener("release",function(){wake=null})},function(){})}catch(e){}}
+function wakeOff(){try{if(wake){wake.release();wake=null}}catch(e){}}
+
+/* 질문 낭독 */
+function speak(q){
+ if(ls("hafs-tts","1")!=="1")return;
+ try{
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  var syn=window.speechSynthesis;
+  if(syn.speaking||syn.pending)syn.cancel();
+  var u=new SpeechSynthesisUtterance(q.t),lang=(q.lang==="en"?"en-US":"ko-KR");
+  u.lang=lang;u.rate=.95;
+  var vs=syn.getVoices()||[];
+  for(var i=0;i<vs.length;i++){if(vs[i].lang&&vs[i].lang.replace("_","-")===lang){u.voice=vs[i];break}}
+  syn.speak(u);
+ }catch(e){}
+}
+function hush(){try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}}
+
+/* 답변 시작 / 일시정지 — 받아쓰기가 안 돼도 타이머는 항상 돕니다 */
+function startAnswer(){
+ if(!sess||sess.remain<=0)return;
+ unlockAudio();hush();
+ sess.started=true;
+ startTimer();wakeOn();
+ $("b-mic").disabled=true;$("b-stop").disabled=false;
+ $("s-hint").textContent="고개 들고 소리 내어 답변하세요!";
+ if(dictOn())startRecog();
+ else $("s-recog").innerHTML=IS_IOS?"⏱️ 타이머 시작 — 기록하려면 <b>입력창을 탭 → 키보드 🎤</b>를 누르고 말하세요":"⏱️ 타이머 시작 — 말한 뒤 요지를 입력창에 적어 두세요";
+}
+function pauseAnswer(){
+ pauseTimer();stopRecog();wakeOff();
+ if(sess&&sess.remain>0){$("b-mic").disabled=false;$("b-mic").textContent="계속하기"}
+ $("b-stop").disabled=true;
+ toast("일시정지 — 「계속하기」로 이어서");
+}
+function startRecog(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("s-recog").innerHTML="⏱️ 타이머 시작 — 이 브라우저는 자동 받아쓰기 미지원. <b>입력창 탭 → 키보드 🎤</b>로 기록하세요";return}
+ try{
+  var r=new SR(),base=$("s-answer").value;
+  if(base&&!/\s$/.test(base))base+=" ";
+  r.lang=(sess.cur.lang==="en"?"en-US":"ko-KR");r.continuous=true;r.interimResults=true;
+  r.onresult=function(e){
+   var txt="";for(var i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;
+   $("s-answer").value=base+txt;
+  };
+  r.onerror=function(e){
+   if(e.error==="no-speech"||e.error==="aborted")return;
+   recogWant=false;
+   $("s-recog").innerHTML=(e.error==="not-allowed"||e.error==="service-not-allowed")
+    ?"자동 받아쓰기를 쓸 수 없습니다(마이크 권한/기기 제한) — 타이머는 계속 갑니다. <b>입력창 탭 → 키보드 🎤</b>를 쓰세요"
+    :"받아쓰기 오류("+esc(e.error)+") — 타이머는 계속 갑니다. 키보드 🎤나 타이핑으로 기록하세요";
+  };
+  r.onend=function(){if(recog===r){recog=null;if(recogWant&&tick)startRecog()}};
+  recog=r;recogWant=true;r.start();
+  $("s-recog").textContent="🎙️ 받아쓰기 작동 중 — 크게 또박또박 말하세요";
+ }catch(e){recog=null;recogWant=false;$("s-recog").textContent="받아쓰기를 시작할 수 없습니다 — 타이머는 계속 갑니다. 타이핑으로 기록하세요"}
+}
+function stopRecog(){recogWant=false;var r=recog;recog=null;if(r){try{r.stop()}catch(e){}}}
+
+function submitAnswer(){
+ if(!sess)return;
+ var txt=$("s-answer").value.trim();
+ if(!sess.started&&!txt){toast("먼저 「답변 시작」을 누르고 말해 보세요");return}
+ if(!txt&&!confirm("받아 적힌 답변이 없습니다. 말로만 답했다면 그대로 채점할까요?"))return;
+ pauseTimer();stopRecog();wakeOff();hush();
+ $("b-mic").disabled=true;$("b-stop").disabled=true;
+ var used=sess.total-sess.remain,ok,msg;
+ if(sess.timeout){ok=false;msg="⚠️ 제한 시간 "+fmt(sess.total)+"을 다 썼습니다 — 실전에서는 말이 끊깁니다"}
+ else if(sess.cur.speech){ok=used>=sess.total-30;msg=ok?"✅ 목표 구간("+fmt(sess.total-30)+"~"+fmt(sess.total)+") 안":"⚠️ 너무 짧아요 — 목표 "+fmt(sess.total-30)+"~"+fmt(sess.total)}
+ else{ok=true;msg="✅ 제한 시간 안"}
+ sess.used=used;
+ $("s-used").innerHTML="사용 시간 <b>"+fmt(used)+"</b> / "+fmt(sess.total)+" — "+msg;
+ RUBRIC.forEach(function(r,i){$("rb"+i).checked=false});
+ $("rb0").checked=ok;
+ $("s-rubric").style.display="";
+ setTimeout(function(){try{$("s-rubric").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){window.scrollTo(0,document.body.scrollHeight)}},50);
+}
+function drawRubric(){
+ var h="";RUBRIC.forEach(function(r,i){h+='<label><input type="checkbox" id="rb'+i+'"><span>'+r+"</span></label>"});
+ $("rubric-list").innerHTML=h;
+}
+function saveScore(){
+ if(!sess)return;
+ var checks=RUBRIC.map(function(r,i){return $("rb"+i).checked});
+ var rec={date:today(),cat:sess.cat,qid:sess.cur.id,t:sess.cur.t.slice(0,60),ans:$("s-answer").value,checks:checks,used:sess.used,total:sess.total};
+ var arr=ls("hafs-records",[]);arr.push(rec);
+ if(!sv("hafs-records",arr))alert("기록을 저장하지 못했습니다. (개인정보 보호 모드이거나 저장 공간이 막혀 있습니다) 답변을 길게 눌러 복사해 메모에 붙여 두세요.");
+ sess.answers.push(rec);
+ $("s-rubric").style.display="none";
+ sess.idx++;
+ if(sess.idx<sess.list.length){toast("좋아요! 다음 질문입니다");showQ()}
+ else if(sess.chain){showSummary()}
+ else{endSession(true);drawRecords();go("records");toast("연습 완료! 🎉")}
+}
+function showSummary(){
+ var s=$("s-summary"),n=sess.answers.length,sums=[0,0,0,0,0,0];
+ sess.answers.forEach(function(a){a.checks.forEach(function(c,i){if(c)sums[i]++})});
+ var avg=Math.round(sums.reduce(function(a,b){return a+b},0)/(6*n)*100);
+ var h="<h3>🏁 "+esc(sess.cat)+" 완료 — 총합 "+avg+"점</h3>";
+ RUBRIC.forEach(function(r,i){var p=Math.round(sums[i]/n*100);h+='<div style="font-size:12.5px">'+r+" — "+p+'%</div><div class="bar"><i style="width:'+p+'%"></i></div>'});
+ var weak=[];sums.forEach(function(v,i){if(v<n*0.5)weak.push(RUBRIC[i])});
+ h+="<p style='font-size:13px;margin-top:6px'>"+(weak.length?"<b>보완 포인트</b>: "+weak.join(" · ")+" — 내일 같은 모드를 다시!":"훌륭합니다! 모든 항목 절반 이상 달성 — 다른 모드로!")+"</p>";
+ h+='<div class="btnrow"><button class="b-start" id="b-home">홈으로</button><button class="b-ghost" id="b-rec">기록 보기</button></div>';
+ s.innerHTML=h;s.style.display="";
+ $("s-main").style.display="none";
+ $("b-home").onclick=function(){endSession()};
+ $("b-rec").onclick=function(){endSession(true);drawRecords();go("records")};
+ window.scrollTo(0,0);
+}
+function endSession(silent){pauseTimer();stopRecog();wakeOff();hush();sess=null;if(!silent)go("home")}
+
+/* ---------- 기록 ---------- */
+function drawRecords(){
+ var arr=ls("hafs-records",[]);
+ $("r-count").textContent="총 "+arr.length+"회";
+ var avg=0;
+ if(arr.length){var s=0;arr.forEach(function(a){(a.checks||[]).forEach(function(c){if(c)s++})});avg=Math.round(s/(arr.length*6)*100)}
+ $("r-avg").textContent=arr.length?"루브릭 평균 "+avg+"%":"루브릭 평균 —";
+ $("r-bar").style.width=avg+"%";
+ var h="";
+ arr.slice().reverse().slice(0,30).forEach(function(a){
+  var ok=(a.checks||[]).filter(Boolean).length,ans=a.ans||"";
+  h+='<div class="item"><div class="t">'+esc(a.date)+" · "+esc(a.cat)+" ("+esc(a.qid)+") — "+ok+"/6"+(a.used!=null?" · "+fmt(a.used)+"/"+fmt(a.total):"")+'</div><div class="d">'+(ans?esc(ans.slice(0,90))+(ans.length>90?"…":""):"(말로만 답변 — 기록 없음)")+"</div></div>"});
+ $("r-list").innerHTML=h?'<div class="gcard">'+h+"</div>":'<p class="note">아직 기록이 없습니다 — 첫 연습을 시작해 보세요!</p>';
+}
+function exportRecords(){
+ var arr=ls("hafs-records",[]);
+ var txt=arr.map(function(a){return a.date+" | "+a.cat+" | "+a.qid+" | "+(a.checks||[]).filter(Boolean).length+"/6"+(a.used!=null?" | "+fmt(a.used):"")+" | "+(a.ans||"")}).join("\n");
+ var msg="면접 연습 기록 "+arr.length+"건:\n\n"+(txt||"(없음)");
+ function copy(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(function(){toast("복사 완료 — 메모·카톡에 붙여넣으세요")},function(){alert(msg)})}
+  else alert(msg);
+ }
+ if(navigator.share){navigator.share({title:"면접 연습 기록",text:msg}).catch(function(e){if(!e||e.name!=="AbortError")copy()})}
+ else copy();
+}
+function clearRecords(){if(confirm("모든 연습 기록을 삭제할까요? (되돌릴 수 없음)")){sv("hafs-records",[]);drawRecords();toast("초기화 완료")}}
+
+function drawChecks(id,cid){
+ var b=document.querySelectorAll("#"+id+" input"),saved=ls("hafs-"+id,[]);
+ function upd(){var n=[].filter.call(b,function(x){return x.checked}).length;$(cid).textContent=n+" / "+b.length}
+ [].forEach.call(b,function(x,i){x.checked=!!saved[i];x.onchange=function(){sv("hafs-"+id,[].map.call(b,function(y){return y.checked}));upd()}});
+ upd();
+}
+
+/* ---------- 시작 ---------- */
+$("b-mic").onclick=startAnswer;
+$("b-stop").onclick=pauseAnswer;
+$("b-submit").onclick=submitAnswer;
+$("b-save").onclick=saveScore;
+$("b-replay").onclick=function(){if(sess){if(ls("hafs-tts","1")!=="1"){toast("설정에서 질문 낭독이 꺼져 있습니다");return}speak(sess.cur)}};
+$("b-exit").onclick=function(){if(sess&&tick&&!confirm("연습을 그만둘까요? (지금 답변은 저장되지 않아요)"))return;endSession()};
+/* 직접 타이핑·키보드 🎤를 쓰기 시작하면 자동 받아쓰기는 물러납니다(글자 덮어쓰기 방지) */
+$("s-answer").addEventListener("input",function(){if(recog){stopRecog();$("s-recog").textContent="직접 입력 중 — 자동 받아쓰기를 멈췄습니다(타이머는 계속)"}});
+drawModes();drawRubric();drawChecks("kpi","kpi-cnt");drawChecks("penalty","pen-cnt");drawRecords();drawSettings();drawDday();
+if(IS_IOS&&!STANDALONE&&/^https?:/.test(location.protocol))$("install-tip").style.display="";
+if(!sv("hafs-probe",1))$("store-warn").style.display="";
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script>
+</body>
+</html>
