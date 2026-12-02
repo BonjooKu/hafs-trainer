@@ -92,6 +92,9 @@ button:disabled{opacity:.4}
 .bubble .who{font-size:11.5px;font-weight:800;color:var(--pri);margin-bottom:2px}
 .qtext{font-size:15.5px;font-weight:700;line-height:1.55}
 .goal{font-size:13px;background:var(--mintbg);border-radius:12px;padding:9px 12px;margin:0 0 10px}
+.paper .bubble{background:#fffdf4;border:1.5px solid #eadfbd;border-radius:6px;box-shadow:3px 4px 0 #efe6c8}
+.paper .qtext{font-weight:600;line-height:1.8}
+.paper .who{color:#8a6d1a}
 .timer{font-family:var(--mono);font-size:42px;font-weight:700;text-align:center;padding:8px 0;border-radius:18px;background:var(--navy);color:#fff;letter-spacing:.04em}
 .timer.warn{background:var(--coral);animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.75}}
@@ -221,6 +224,19 @@ body.insess .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 
 <section class="tab" id="tab-guide">
   <h2>📖 면접 대비 가이드</h2>
+  <div class="gcard" style="border:2px solid var(--pri)">
+    <h3>🏫 실제 면접 방식</h3>
+    <ul>
+      <li><b>질문지가 책상에 놓여 있습니다.</b> 읽고 생각을 정리한 뒤 말합니다(면접관이 읽어 주지 않음)</li>
+      <li><b>질문은 여러 부분으로 된 복합 질문</b>: 자소서 인용 → 지식 설명("각각") → 다른 분야에 대한 의견("~측면에서")</li>
+      <li><b>내 답변에서 꼬리질문이 1~3개</b> 나옵니다. 답변에 잘 모르는 말을 넣지 않기</li>
+    </ul>
+    <p style="margin-top:6px"><b>답하는 순서</b></p>
+    <ul>
+      <li>① 묻는 것이 몇 가지인지 센다 ② "두 가지를 물으셨습니다. 먼저 ~, 이어서 ~" ③ 설명 약 2분 ④ 의견 약 2분 30초 — 지정된 측면을 소리 내어 구분 ⑤ 마무리 30초</li>
+      <li>의견은 <b>한쪽을 고르고</b> 반대쪽을 한 문장 인정하기</li>
+    </ul>
+  </div>
   <div class="gcard">
     <h3>📍 오늘의 상태 (2026.12.1 기준)</h3>
     <p>자소서 수정본 v3 확정 — <b>총 1,491자 / 1,500자 이내 통과</b> ✅</p>
@@ -353,6 +369,9 @@ body.insess .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
     <div class="field"><label>스테이지 잠금</label>
       <select id="in-unlock" onchange="saveUnlock()"><option value="0">순서대로 열기 (추천)</option><option value="1">모든 스테이지 열기</option></select>
     </div>
+    <div class="field"><label>질문지 생각 정리 시간</label>
+      <select id="in-prep" onchange="savePrep()"><option value="30">30초</option><option value="60">1분 (기본)</option><option value="120">2분</option><option value="180">3분</option><option value="0">제한 없음</option></select>
+    </div>
     <div class="field"><label>질문 낭독 (음성)</label>
       <select id="in-tts" onchange="saveTts()"><option value="1">켜기 (추천)</option><option value="0">끄기</option></select>
     </div>
@@ -369,7 +388,7 @@ body.insess .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
     </div>
     <p class="note">아이폰은 자동 받아쓰기보다 <b>키보드 🎤</b>가 정확합니다.</p>
   </div>
-  <div class="gcard"><h3>앱 정보</h3><p class="note">면접 구술 트레이너 v4 — 서연 전용. 자소서 최종본과 준비한 답변(기본 10세트 · Q&amp;A 20세트 · 사고력 30문제 · 예상질문)을 반영한 117문항 · 15 스테이지 · 레벨 · 배지.</p></div>
+  <div class="gcard"><h3>앱 정보</h3><p class="note">면접 구술 트레이너 v5 — 서연 전용. 자소서 최종본과 준비한 답변(기본 10세트 · Q&amp;A 20세트 · 사고력 30문제 · 예상질문)을 반영한 129문항 · 15 스테이지 · 레벨 · 배지.</p></div>
 </section>
 
 </div>
@@ -735,6 +754,43 @@ var BANK2=[
 {id:"T14",k:"사고력",lv:2,sec:60,t:"한국에 여러 번 와 본 외국인 친구에게 소개하고 싶은 곳은 어디인가요?",p:["순천만 습지","알게 된 계기(수업 영상)","소개하고 싶은 이유: 사람 손이 닿지 않은 자연"],s:["직접 가 보지 않았다는 점을 정직하게"]}
 ];
 BANK=BANK.concat(BANK2);BANK2.forEach(function(q){QBY[q.id]=q});
+/* ---------- 복합 질문(질문지형): 자소서 인용 → 지식 확장 → 다른 분야 의견 ---------- */
+var BANK3=[
+{id:"X1",k:"복합",lv:3,f:["B3-7","B3-2","B3-8","G5"],t:"지원자는 청소년 마약사범 수의 변화만으로 처벌 강화의 효과를 판단할 수 없다고 했는데, 사범 수 통계가 실제 사용 실태와 다를 수 있는 이유를 설명하고, 청소년 마약 문제에서 처벌 강화와 예방·치료 중 무엇을 우선해야 하는지 법적·사회적 측면에서 자신의 생각을 말해 보시오.",
+ p:["구조 먼저: '두 가지를 묻고 있습니다'","① 통계의 한계: 사범 수는 적발된 수 — 단속 강도·수사 방식에 따라 달라짐","② 의견: 한쪽을 고르고 법적 측면(처벌의 억지 효과와 한계), 사회적 측면(재범·낙인·치료 접근)으로 나눠 말하기","마무리: 그래서 원인을 밝히는 전문가가 필요"],
+ s:["수치 4개(41 / 1,477 / 649 / 674)는 근거로 한 번만","2024년에 줄었다가 2025년에 다시 늘었다는 점이 '처벌만으로 설명 안 됨'의 근거","학원가 마약음료 사건: 청소년이 피해자가 될 수 있다는 예"]},
+{id:"X2",k:"복합",lv:3,f:["B3-10","B3-11","B3-12","G6"],t:"지원자는 메틸페니데이트가 향정신성의약품으로 관리된다고 했는데, 이 약물이 뇌에서 작용하는 원리를 설명하고, 신종 물질을 하나씩 지정해 규제하는 방식과 비슷한 물질을 묶어 규제하는 방식 중 어느 쪽이 더 타당한지 개인의 자유와 공공의 안전 측면에서 자신의 생각을 말해 보시오.",
+ p:["① 원리: 도파민 분비 → 수용체 결합 → 재흡수, 메틸페니데이트는 재흡수를 막음","② 의견: 한쪽 선택 + 개인의 자유 측면(치료·연구에 필요한 물질까지 막힐 위험)","공공의 안전 측면(하나씩 지정하면 시간차가 생김)","마무리: 작용을 밝히는 과학적 근거가 기준이 되어야"],
+ s:["임시마약류 지정 제도","구조를 조금 바꿔도 수용체에 맞으면 효과가 비슷함","치료제로 쓰이는 약이라는 점을 잊지 않기"]},
+{id:"X3",k:"복합",lv:3,f:["B3-13","B3-14","B4-2","G5"],t:"지원자는 검출된 약물이 사망 원인과 관련 있는지 판단하는 근거를 탐구하겠다고 했는데, 약물이 검출되었다는 사실만으로 사망 원인을 단정할 수 없는 이유를 과학적으로 설명하고, 법의학자의 감정 결과가 수사기관의 판단과 다를 때 법의학자는 어떻게 해야 하는지 법적·윤리적 측면에서 자신의 생각을 말해 보시오.",
+ p:["① 단정할 수 없는 이유: 농도만으로 부족 — 사후 농도 변화, 내성, 다른 사인, 여러 약물의 상호작용","② 의견: 증거가 말하는 대로 적는다","법적 측면: 감정은 재판의 근거 — 사실과 추론을 구분해 기록","윤리적 측면: 누구 편도 아닌 증거의 편, 모르면 모른다고"],
+ s:["사후 재분포","무죄추정의 원칙","자소서 ③ '그래프는 이유까지 설명하지 못했다'와 같은 태도"]},
+{id:"X4",k:"복합",lv:3,f:["B1-9","B1-3","M2","G6"],t:"지원자는 영어 토론에서 인간 복제에 반대하는 입장을 정리했는데, 개체 복제와 치료적 복제의 차이를 과학적으로 설명하고, 한 나라가 금지한 연구를 다른 나라가 허용할 때 생기는 문제와 해결 방향을 국제적·윤리적 측면에서 자신의 생각을 말해 보시오.",
+ p:["① 차이: 개체 복제 = 사람을 태어나게 함 / 치료적 복제 = 치료용 줄기세포를 얻음","② 문제: 규제가 약한 나라로 연구가 옮겨 감","국제적 측면: 공통 기준과 정보 공유","윤리적 측면: 존엄성은 국경과 상관없음 — 개체 복제 반대, 치료적 복제 조건부"],
+ s:["체세포 핵이식","유도만능줄기세포(iPSC)","조건: 목적 제한, 기관 심사, 기증자 동의, 상업적 악용 방지"]},
+{id:"X5",k:"복합",lv:3,f:["B2-8","B2-5","B2-3","G5"],t:"지원자는 복소수에 i를 곱하면 원점을 중심으로 90도 회전한다는 것을 확인했는데, 90도가 아닌 다른 각도의 회전은 복소수로 어떻게 나타낼 수 있을지 설명하고, 허수처럼 처음에는 쓸모가 보이지 않던 기초 학문에 사회가 투자해야 하는지 경제적·교육적 측면에서 자신의 생각을 말해 보시오.",
+ p:["① 원리: 복소수 곱셈 = 크기는 곱하고 각도는 더함 → 크기가 1이고 원하는 각도를 가진 수를 곱하면 됨","예: 45도는 두 번 곱해 i가 되는 수","② 의견: 투자해야 한다 + 경제적 측면(허수가 전기·신호·그래픽에 쓰임)","교육적 측면(질문하는 힘, 좌표 오목처럼 놀이로 배우는 경험)"],
+ s:["편각과 절댓값","사원수 → 3D 그래픽","모르는 부분은 '제 추론으로는'"]},
+{id:"X6",k:"복합",lv:3,f:["B5-2","B5-8","B5-9","G6"],t:"지원자는 후배에게 자신의 바이올린을 건네고 후배의 악기로 남은 세 현만 써서 연주했다고 했는데, 그때 생긴 연주상의 어려움과 그것을 어떻게 해결했는지 구체적으로 설명하고, 공동체에서 개인의 완성도와 모두의 참여가 충돌할 때 무엇을 우선해야 하는지 개인과 공동체의 측면에서 자신의 생각을 말해 보시오.",
+ p:["① 어려움: E현은 가장 높은 음 — 높은 음을 A현에서 잡거나 포기","해결: 실제로 한 방법 그대로","② 의견: 한쪽 선택 + 개인 측면(내 연주는 불완전해짐)","공동체 측면(한 명이 빠지지 않는 합주의 의미), 단 상황에 따라 다르다는 균형"],
+ s:["바이올린 네 현: G–D–A–E","'깍두기'는 물러남이 아니라 빈틈을 채우는 역할이라는 답변과 연결"]},
+{id:"X7",k:"복합",lv:3,f:["B1-1","B1-2","M3","G5"],t:"지원자는 탄소나노튜브를 활용한 췌장암 진단 센서 강연을 보고 영어로 과학을 탐구하는 데 흥미를 느꼈다고 했는데, 이 센서가 췌장암을 찾아내는 원리를 설명하고, 충분히 검증되지 않은 새로운 진단 기술을 빠르게 보급하는 것이 옳은지 의료적·윤리적 측면에서 자신의 생각을 말해 보시오.",
+ p:["① 원리: 항체를 붙인 탄소나노튜브에 특정 단백질이 결합하면 전기 저항이 변함","② 의견: 신중해야 한다(또는 조건부 찬성)","의료적 측면: 잘못된 양성·음성이 주는 피해","윤리적 측면: 환자의 희망과 안전 사이, 검증 절차의 의미"],
+ s:["민감도 = 병이 있는 사람을 놓치지 않는 정도 / 특이도 = 병이 없는 사람을 잘못 판정하지 않는 정도","췌장암은 조기 발견이 어려운 암","강연 속 기술도 '가능성' 단계라는 점"]},
+{id:"X8",k:"복합",lv:3,f:["B4-7","K6","B3-14","G6"],t:"지원자는 법의학자가 되어 과학수사의 발전에 기여하고 싶다고 했는데, 인공지능이 법의학과 과학수사에 활용될 수 있는 방식을 두 가지 이상 설명하고, 인공지능의 분석 결과를 법정에서 증거로 인정해도 되는지 기술적·법적 측면에서 자신의 생각을 말해 보시오.",
+ p:["① 활용: 가상부검 영상 분석, 지문·족적·혈흔 대조","② 의견: 사람의 검증을 거친다는 조건으로 인정","기술적 측면: 오류 가능성, 왜 그런 결과가 나왔는지 설명하기 어려움","법적 측면: 책임질 사람이 있어야 함, 반박할 기회 보장"],
+ s:["가상부검 = CT·MRI 영상 이용","AI는 도구, 최종 판단과 법정 증언은 법의학자"]},
+{id:"X9",k:"복합",lv:3,f:["B3-8","B3-9","M4","G5"],t:"지원자는 법과 제도, 단속 방식, 신종 마약에 대한 접근성 등 여러 요인을 살펴보았다고 했는데, 온라인을 통한 마약 유통이 단속하기 어려운 이유를 설명하고, 수사를 위해 온라인 감시를 확대하는 것이 정당한지 공공의 안전과 사생활 보호 측면에서 자신의 생각을 말해 보시오.",
+ p:["① 어려운 이유: 해외 서버, 익명성, 계속 바뀌는 판매 경로","② 의견: 범위와 절차를 정한 감시는 필요","공공의 안전 측면: 청소년이 피해자가 되는 속도","사생활 보호 측면: 영장 같은 절차, 목적 밖 사용 금지"],
+ s:["학원가 마약음료 사건","내가 낸 해결책: AI 모니터링, 위장수사","사고력 답변 '법은 과학기술의 속도를 따라가지 못한다'"]},
+{id:"X10",k:"복합",lv:3,f:["B5-3","B5-9","B5-6","G6"],t:"지원자는 친구들과의 자리에서 먼저 끝자리에 앉아 '깍두기'를 자처했다고 했는데, 배려와 희생이 어떻게 다른지 자신의 경험을 들어 설명하고, 지원자가 공동체의 리더가 되었을 때 이런 태도가 갖는 장점과 한계를 구성원과 리더의 측면에서 자신의 생각을 말해 보시오.",
+ p:["① 차이: 배려 = 모두에게 좋은 방법 찾기 / 희생 = 내 것을 내려놓기, 경험 하나","② 장점: 구성원이 편하게 의견을 냄(구성원 측면)","한계: 결정이 필요한 순간에 늦어질 수 있음(리더 측면)","보완: 필요한 순간에는 기준을 제안하고 책임지기"],
+ s:["준비한 답변 '깍두기는 흐름을 이어 주는 역할'","증거: 합주에서 템포가 흔들릴 때 기준 제안, 학급회장 모둠활동 건의"]},
+{id:"G5",k:"꼬리",lv:3,t:"방금 답변에서 든 근거 중 가장 약하다고 생각하는 것은 무엇이고, 어떻게 보완하겠습니까?",p:["약한 근거를 스스로 하나 고르기","왜 약한지","보완할 자료나 예"],s:["자기 답의 약점을 아는 것이 강점"]},
+{id:"G6",k:"꼬리",lv:3,t:"방금 말한 입장과 반대로 생각하는 사람은 어떤 근거를 들까요? 그 근거에 어떻게 답하겠습니까?",p:["반대 근거를 공정하게 한 가지","인정할 부분","그래도 내 입장인 이유"],s:["반론을 깎아내리지 않고 인정한 뒤 재주장"]},
+{id:"DAD",k:"직접",lv:3,mute:true,t:"[직접 묻기] 면접관 역할을 맡은 분이 방금 5분 답변에서 궁금했던 점을 직접 물어봐 주세요. 혼자 연습 중이라면: 방금 답변에서 가장 자신 없었던 부분을 다시 설명해 보세요.",p:["질문을 끝까지 듣기","2초 생각하고 결론부터","모르면 '제 추론으로는'"],s:["실제 꼬리질문은 내가 한 말에서 나옵니다 — 답변에 모르는 단어를 넣지 않는 것이 최선의 방어"]}
+];
+BANK=BANK.concat(BANK3);BANK3.forEach(function(q){QBY[q.id]=q});
 var RUBRIC=["시간 준수","결론 먼저","근거·증거 2개 이상","정직성(모르면 추론)","비언어(시선·속도)","감점 회피"];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -775,9 +831,10 @@ function drawDday(){
 function saveDate(){dday=$("in-date").value;sv("hafs-dday",dday);drawDday();toast("면접 날짜 저장")}
 function saveTts(){sv("hafs-tts",$("in-tts").value)}
 function saveUnlock(){sv("hafs-unlock",$("in-unlock").value);drawHome()}
+function savePrep(){sv("hafs-prep",+$("in-prep").value)}
 function saveDict(){sv("hafs-dict",$("in-dict").value)}
 function saveVoice(){sv("hafs-v1",$("in-v1").value);sv("hafs-v2",$("in-v2").value);sv("hafs-vmix",$("in-vmix").value)}
-function drawSettings(){$("in-date").value=dday||"";$("in-tts").value=ls("hafs-tts","1");$("in-dict").value=ls("hafs-dict","auto");$("in-vmix").value=ls("hafs-vmix","mix");$("in-unlock").value=ls("hafs-unlock","0");drawVoiceUI()}
+function drawSettings(){$("in-date").value=dday||"";$("in-tts").value=ls("hafs-tts","1");$("in-dict").value=ls("hafs-dict","auto");$("in-vmix").value=ls("hafs-vmix","mix");$("in-unlock").value=ls("hafs-unlock","0");$("in-prep").value=String(ls("hafs-prep",60));drawVoiceUI()}
 function dictOn(){
  var v=ls("hafs-dict","auto");
  if(v==="1")return true;if(v==="0")return false;
@@ -857,11 +914,12 @@ var TOPICS=["영어","수학","과학","진로","인성"];
 var STAGE_NAME=["","1단계 · 기본","2단계 · 심화","3단계 · 실전 압박"];
 function stage(){var s=ls("hafs-stage",1);return s>=1&&s<=3?s:1}
 var MODES=[
+ {k:"paper",name:"질문지 5분 면접 (실전형)",desc:"실제 방식 그대로 — 질문지를 읽고 생각 정리 → 5분 답변 → 꼬리질문 1~3개",chip:"실전"},
  {k:"talk",name:"무한 대화형 면접",desc:"쉬운 질문으로 시작해 답변 길이를 30초 → 1분 → 2분으로 늘려 갑니다. 답에 이어지는 꼬리질문, 중간의 가벼운 질문, 마지막 압박까지 10문항",chip:"10문항"},
  {k:"ladder",name:"답변 늘리기 사다리",desc:"같은 질문을 30초 → 1분 → 2분으로 세 번. 짧게 핵심을 잡고 길게 살을 붙이는 훈련",chip:"3라운드"},
- {k:"mock",name:"실전 모의면접 · 16분",desc:"실제 순서 그대로 — 문항1(5분)→꼬리(3분)→문항2(5분)→꼬리(3분)",chip:"16분"},
- {k:"speech1",name:"스피치 · 문항1",desc:"5분 구술 — 학습과정·지원동기·활동계획·진로계획",chip:"5분"},
- {k:"speech2",name:"스피치 · 문항2",desc:"5분 구술 — 인성 경험(깍두기·E현·멘토)",chip:"5분"},
+ {k:"mock",name:"실전 모의면접 · 16분",desc:"질문지 2개를 연달아 — 각 5분 답변과 꼬리질문",chip:"16분"},
+ {k:"speech1",name:"자소서 통째로 말하기 · 문항1",desc:"자소서 내용을 5분에 말로 풀기 — 학습과정·지원동기·활동계획·진로계획",chip:"5분"},
+ {k:"speech2",name:"자소서 통째로 말하기 · 문항2",desc:"자소서 내용을 5분에 말로 풀기 — 인성 경험(깍두기·E현)",chip:"5분"},
  {k:"chain-영어",name:"꼬리질문 체인 · 영어",desc:"자소서 ① — 탄소나노튜브·복제 토론·어근 노트"},
  {k:"chain-수학",name:"꼬리질문 체인 · 수학",desc:"자소서 ② — 90도 회전·좌표 오목·삼등분"},
  {k:"chain-과학",name:"꼬리질문 체인 · 과학",desc:"자소서 ③ — 그래프 수치·해석·규제 기준"},
@@ -874,7 +932,7 @@ var MODES=[
 function modeList(k){
  if(k.indexOf("chain-")===0)return byK(k.slice(6)).slice().sort(function(a,b){return a.lv-b.lv});
  if(k==="pressure")return byK("압박");
- if(k==="weak")return ls("hafs-weak",[]).map(function(id){return QBY[id]}).filter(Boolean);
+ if(k==="weak")return ls("hafs-weak",[]).map(function(id){return QBY[id]}).filter(function(q){return q&&!q.mute});
  return null;
 }
 function drawModes(){
@@ -884,7 +942,7 @@ function drawModes(){
   if(l)chip=Math.min(l.length,6)+"문항";
   if(m.k==="talk")desc+=" · 현재 "+STAGE_NAME[stage()];
   if(m.k==="weak"&&!l.length)desc="아직 약점으로 표시된 질문이 없습니다";
-  h+='<div class="mode'+(m.k==="talk"?" rec":"")+'" role="button" tabindex="0" data-k="'+m.k+'"><h3><span class="chip">'+chip+"</span>"+m.name+"</h3><p>"+desc+"</p></div>"});
+  h+='<div class="mode'+(m.k==="paper"?" rec":"")+'" role="button" tabindex="0" data-k="'+m.k+'"><h3><span class="chip">'+chip+"</span>"+m.name+"</h3><p>"+desc+"</p></div>"});
  $("modes").innerHTML=h;
  var els=document.querySelectorAll("#modes .mode");
  for(var i=0;i<els.length;i++)els[i].onclick=function(){startMode(this.getAttribute("data-k"))};
@@ -928,6 +986,7 @@ function buildTalk(force){
 }
 
 /* ---------- 세션 ---------- */
+var prepT=null;
 /* ---------- 게임: 경험치·레벨·스테이지·연속 출석·퀘스트·배지 ---------- */
 var LV_NAME=["","면접 새내기","말문 트인 지원자","논리 수습생","증거 수집가","꼬리질문 사냥꾼","침착한 분석관","압박 브레이커","합격 예감 마스터"];
 var LV_ICON=["","🐣","🐥","🔎","🧪","🕵️","🧠","🛡️","👑"];
@@ -1001,9 +1060,9 @@ var STAGES=[
  {id:"flash",ch:2,icon:"⚡",name:"사고력 번개",desc:"처음 보는 질문 6개. 1분 안에 결론부터",mk:function(){return pickN(byK("사고력"),6,[]).map(function(q){return it(q,60,40,"사고력")})}},
  {id:"en",ch:2,icon:"🌍",name:"English Round",desc:"영어 질문 3개. 자기소개 1분",mk:function(){return byK("EN").map(function(q){return it(q,q.sec,0,"English")})}},
  {id:"boss",ch:3,icon:"🛡️",name:"압박 면접관",desc:"부정·압박 질문 6개. 목소리 그대로, 표정 그대로",mk:function(){return pickN(byK("압박"),6,[]).map(function(q){return it(q,120,60,"압박 질문",true)})}},
- {id:"sp1",ch:3,icon:"🎙️",name:"5분 스피치 ①",desc:"문항 1을 4분 30초~5분에 맞추기",mk:function(){return [it(SP[0],300)]}},
- {id:"sp2",ch:3,icon:"🎙️",name:"5분 스피치 ②",desc:"문항 2를 4분 30초~5분에 맞추기",mk:function(){return [it(SP[1],300)]}},
- {id:"final",ch:3,icon:"👑",name:"최종 보스 · 실전 16분",desc:"실제 면접 순서 그대로: 5분 → 꼬리 3분 → 5분 → 꼬리 3분",mk:function(){return mockList()}}
+ {id:"sp1",ch:3,icon:"📄",name:"질문지 면접 ①",desc:"책상 위 질문지를 읽고 5분 답변 + 꼬리질문 (탐구 주제)",mk:function(){return paperSet(PAPER_A)}},
+ {id:"sp2",ch:3,icon:"📄",name:"질문지 면접 ②",desc:"책상 위 질문지를 읽고 5분 답변 + 꼬리질문 (진로·인성 주제)",mk:function(){return paperSet(PAPER_B)}},
+ {id:"final",ch:3,icon:"👑",name:"최종 보스 · 실전 16분",desc:"실제 면접처럼 질문지 2개를 연달아: 각 5분 답변과 꼬리질문",mk:function(){return mockList()}}
 ];
 function stageOpen(i){return i===0||ls("hafs-unlock","0")==="1"||stars()[STAGES[i-1].id]>=1}
 function starStr(n){return "★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
@@ -1054,13 +1113,19 @@ var sess=null,tick=null,recog=null,recogWant=false,wake=null,actx=null;
 var BRIDGE_NEXT=["네, 잘 들었습니다.","좋습니다. 다음 질문입니다.","네, 알겠습니다. 이번에는 다른 것을 여쭤보겠습니다."];
 var BRIDGE_FOLLOW=["그렇군요. 조금 더 여쭤보겠습니다.","네. 방금 답변과 관련해서 묻겠습니다.","흥미롭네요. 이어서 질문하겠습니다."];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function mockList(){
- var p2=[];["영어","수학","과학","진로"].forEach(function(t){p2=p2.concat(byK(t))});
- return [it(SP[0],300),it(choose(p2,[]),180,0,"꼬리질문",true),it(SP[1],300),it(choose(byK("인성"),[]),180,0,"꼬리질문",true)];
+var PAPER_A=["X1","X2","X5","X7","X9"],PAPER_B=["X3","X4","X6","X8","X10"];
+function paperSet(ids){ /* 질문지 5분 답변 + 꼬리질문 1~2개 + 직접 묻기 1개 */
+ var x=choose(ids.map(function(id){return QBY[id]}),[]),used=[x.id];
+ var o=[{q:x,sec:300,target:0,tag:"5분 답변",follow:false,paper:true}],n=1+Math.floor(Math.random()*2);
+ pickN((x.f||[]).map(function(id){return QBY[id]}).filter(Boolean),n,used).forEach(function(q){o.push(it(q,120,60,"꼬리질문",true))});
+ o.push(it(QBY.DAD,120,60,"꼬리질문",true));
+ return o;
 }
+function mockList(){return paperSet(PAPER_A).concat(paperSet(PAPER_B))}
 function startMode(k){
  var list,cat,chain=true,l=modeList(k);
- if(k==="talk"){list=buildTalk();cat="대화형 면접 · "+STAGE_NAME[stage()]}
+ if(k==="paper"){list=paperSet(PAPER_A.concat(PAPER_B));cat="질문지 5분 면접"}
+ else if(k==="talk"){list=buildTalk();cat="대화형 면접 · "+STAGE_NAME[stage()]}
  else if(k==="ladder"){
   var pool=[];TOPICS.forEach(function(t){pool=pool.concat(byK(t).filter(function(q){return q.lv===2}))});
   var q=choose(pool,[]);
@@ -1100,9 +1165,25 @@ function showQ(){
  $("s-rubric").style.display="none";$("s-coach").style.display="none";$("s-summary").style.display="none";
  $("b-mic").disabled=false;$("b-mic").textContent="답변 시작";$("b-stop").disabled=true;
  window.scrollTo(0,0);
- speakQ();
+ clearInterval(prepT);prepT=null;
+ var paper=!!item.paper;
+ $("s-main").classList.toggle("paper",paper);
+ if(paper){
+  hush();$("s-av").textContent="📄";$("s-who").textContent="책상 위 질문지"+(item.tag?" · "+item.tag:"");
+  $("s-goal").innerHTML="🎯 <b>5분 안에</b> — 묻는 것이 몇 가지인지 세기 → 구조 먼저 말하기 → 설명 → 의견(지정된 측면별로) → 마무리";$("s-goal").style.display="";
+  var pr=+ls("hafs-prep",60);
+  if(pr>0){
+   sess.prepEnd=Date.now()+pr*1000;$("b-mic").textContent="정리 끝 · 답변 시작";
+   prepT=setInterval(function(){
+    if(!sess){clearInterval(prepT);prepT=null;return}
+    var r=Math.ceil((sess.prepEnd-Date.now())/1000);
+    if(r>0)$("s-hint").textContent="🧠 생각 정리 "+fmt(r)+" — 질문지를 읽고 순서를 정하세요";
+    else{clearInterval(prepT);prepT=null;beep(1);$("s-hint").textContent="정리 시간 끝 — 「답변 시작」을 누르세요"}
+   },250);
+  }else $("s-hint").textContent="질문지를 읽고 생각을 정리한 뒤 「답변 시작」을 누르세요";
+ }else speakQ();
 }
-function speakQ(){say([sess.bridge,sess.cur.t],sess.cur.lang==="en"?"en-US":"ko-KR",sess.vi)}
+function speakQ(){if(sess.cur.mute||sess.item.paper)return;say([sess.bridge,sess.cur.t],sess.cur.lang==="en"?"en-US":"ko-KR",sess.vi)}
 function tlabel(s){return s<60?s+"초":(s%60?Math.floor(s/60)+"분 "+(s%60)+"초":(s/60)+"분")}
 function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),ss=s%60;return (m<10?"0":"")+m+":"+(ss<10?"0":"")+ss}
 
@@ -1144,6 +1225,7 @@ function wakeOff(){try{if(wake){wake.release();wake=null}}catch(e){}}
 
 function startAnswer(){
  if(!sess||sess.remain<=0)return;
+ clearInterval(prepT);prepT=null;
  unlockAudio();hush();
  sess.started=true;
  startTimer();wakeOn();
@@ -1283,7 +1365,7 @@ function showSummary(){
  if($("b-again"))$("b-again").onclick=function(){endSession(true);if(g)startStage(stI);else startMode(mode)};
  window.scrollTo(0,0);
 }
-function endSession(silent){var back=(sess&&sess.mode!=="stage")?"practice":"home";pauseTimer();stopRecog();wakeOff();hush();sess=null;if(!silent){drawHome();drawModes();go(back)}}
+function endSession(silent){var back=(sess&&sess.mode!=="stage")?"practice":"home";clearInterval(prepT);prepT=null;pauseTimer();stopRecog();wakeOff();hush();sess=null;if(!silent){drawHome();drawModes();go(back)}}
 
 /* ---------- 기록 ---------- */
 function drawRecords(){
