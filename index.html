@@ -177,9 +177,9 @@ body.insess .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
     </div>
     <div class="xpbar"><i id="h-xpbar" style="width:0%"></i></div>
     <div class="hero-meta"><span id="h-xp">0 / 200 XP</span><span>다음 레벨까지</span></div>
-    <div class="pills"><span id="h-streak">🔥 0일 연속</span><span id="h-stars">⭐ 0</span></div>
+    <div class="pills"><span id="h-streak">🔥 0일 연속</span><span id="h-stars">⭐ 0</span><span id="h-ver" style="margin-left:auto;font-family:var(--mono)">v7</span></div>
   </div>
-  <div class="alert" id="install-tip" style="display:none;margin-top:12px">📲 <b>홈 화면에 설치</b> — Safari 아래 <b>공유 버튼(□↑)</b> → <b>「홈 화면에 추가」</b></div>
+  <div class="tip" id="upd-tip" style="display:none;margin-top:12px"><b id="upd-txt"></b><div class="btnrow" style="margin-top:8px"><button class="b-start" onclick="doUpdate()">지금 업데이트</button></div></div>\n  <div class="alert" id="install-tip" style="display:none;margin-top:12px">📲 <b>홈 화면에 설치</b> — Safari 아래 <b>공유 버튼(□↑)</b> → <b>「홈 화면에 추가」</b></div>
   <div class="alert" id="store-warn" style="display:none;margin-top:12px">⚠️ <b>기록 저장이 막혀 있습니다</b> — 개인정보 보호 브라우징을 끄고 다시 열어 주세요.</div>
   <h2>🎯 오늘의 퀘스트</h2>
   <div class="card" id="h-quests"></div>
@@ -404,7 +404,10 @@ body.insess .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
     </div>
     <p class="note">아이폰은 자동 받아쓰기보다 <b>키보드 🎤</b>가 정확합니다.</p>
   </div>
-  <div class="gcard"><h3>앱 정보</h3><p class="note">면접 구술 트레이너 v6 — 서연 전용. 자소서 최종본과 준비한 답변(기본 10세트 · Q&amp;A 20세트 · 사고력 30문제 · 예상질문)을 반영한 143문항 · 15 스테이지 · 레벨 · 배지.</p></div>
+  <div class="gcard"><h3>앱 버전 <span id="set-ver" style="font-family:var(--mono);color:var(--pri)">v7</span></h3>
+    <p class="note">면접 구술 트레이너 — 서연 전용. 143문항 · 15 스테이지 · 질문지 5분 면접 · 12/2 첨삭 반영.</p>
+    <div class="btnrow"><button class="b-ghost" onclick="checkUpdate(true)">새 버전 확인</button><button class="b-ghost" onclick="doUpdate()">강제 새로고침</button></div>
+    <p class="note">화면이 예전 그대로면 「강제 새로고침」을 누르세요. 연습 기록과 레벨은 지워지지 않습니다.</p></div>
 </section>
 
 </div>
@@ -1055,7 +1058,28 @@ function buildTalk(force){
 }
 
 /* ---------- 세션 ---------- */
+var APP_VER=7;
 var prepT=null;
+/* ---------- 버전 표시와 업데이트 ---------- */
+function doUpdate(){
+ toast("업데이트 중…");
+ var go=function(){location.replace(location.pathname+"?v="+Date.now())};
+ try{
+  var jobs=[];
+  if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));
+  if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
+  Promise.all(jobs).then(go,go);
+ }catch(e){go()}
+}
+function checkUpdate(manual){
+ if(!/^https?:/.test(location.protocol)||!window.fetch){if(manual)toast("현재 v"+APP_VER);return}
+ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.v>APP_VER){$("upd-tip").style.display="";$("upd-txt").textContent="새 버전 v"+j.v+"이 나왔습니다 (지금 v"+APP_VER+")";if(manual)toast("새 버전 v"+j.v+" — 홈 화면에서 업데이트")}
+  else if(manual)toast("최신 버전입니다 (v"+APP_VER+")");
+ }).catch(function(){if(manual)toast("확인 실패 — 인터넷 연결을 확인하세요")});
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!sess)checkUpdate(false)});
+
 /* ---------- 게임: 경험치·레벨·스테이지·연속 출석·퀘스트·배지 ---------- */
 var LV_NAME=["","면접 새내기","말문 트인 지원자","논리 수습생","증거 수집가","꼬리질문 사냥꾼","침착한 분석관","압박 브레이커","합격 예감 마스터"];
 var LV_ICON=["","🐣","🐥","🔎","🧪","🕵️","🧠","🛡️","👑"];
@@ -1482,6 +1506,7 @@ $("b-v1").onclick=function(){testVoice(0)};
 $("b-v2").onclick=function(){testVoice(1)};
 $("s-answer").addEventListener("input",function(){if(recog){stopRecog();$("s-recog").textContent="직접 입력 중 — 자동 받아쓰기를 멈췄습니다(타이머는 계속)"}});
 try{if(window.speechSynthesis){if(window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener("voiceschanged",loadVoices);else window.speechSynthesis.onvoiceschanged=loadVoices}}catch(e){}
+$("h-ver").textContent="v"+APP_VER;$("set-ver").textContent="v"+APP_VER;checkUpdate(false);
 drawModes();drawHome();drawBadges();drawRubric();drawChecks("kpi","kpi-cnt");drawChecks("penalty","pen-cnt");drawRecords();drawSettings();drawDday();loadVoices();
 if(IS_IOS&&!STANDALONE&&/^https?:/.test(location.protocol))$("install-tip").style.display="";
 if(!sv("hafs-probe",1))$("store-warn").style.display="";
